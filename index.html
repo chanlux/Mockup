@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motorbike Rental (Proposal Mockup)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="note">Design proposal mockup · static preview · sample data only</div>
+<nav><div class="wrap">
+<span class="logo">Motorbike Rental</span>
+<a href="#home" data-nav="home">Explore bikes</a>
+<a href="#booking" data-nav="booking" class="hide">Booking</a>
+<a href="#history" data-nav="history">My rentals</a>
+<span class="sp"></span>
+<button class="btn hide">Help center</button>
+</div></nav>
+
+<!-- HOME -->
+<section class="view" id="v-home"><div class="wrap">
+<div class="hero"><div class="t">
+<span class="pill">● RENT IN MINUTES</span>
+<h1>Less traffic.<br>More freedom.</h1>
+<p>Find your perfect motorbike. Book online, pay with ABA QR, ride today.</p>
+<button class="btn lime" onclick="location.hash='booking'">Find my ride ↗</button>
+<p style="font-size:11px;margin-top:28px">★ 4.9/5 from 1,200+ happy riders</p></div>
+<div class="img"><img src="assets/images/banner.jpg" alt="Motorbike on the coast road"></div><div class="search">
+<div><div class="lbl">Location</div><b>Phnom Penh ▾</b></div>
+<div><div class="lbl">Pick-up date</div><b>Dec 14, 2026 · 09:00</b></div>
+<div><div class="lbl">Return date</div><b>Dec 17, 2026 · 09:00</b></div>
+<button class="btn dark" onclick="location.hash='booking'">Search bikes →</button></div>
+
+<h2>Your ride, your kind of freedom</h2>
+<p class="sub">24 bikes available · All prices in USD</p>
+<div class="chips"><span class="chip on">All bikes</span><span class="chip">Scooters</span><span class="chip">Sport bikes</span><span class="chip">Adventure</span><span class="chip">Electric</span></div>
+<div class="grid" id="bikes"></div>
+<div class="trust"><div><b>Ready when you are</b><span>Book instantly. Skip the paperwork.</span></div><div><b>Pay your way</b><span>ABA KHQR, scan with any Cambodian bank app.</span></div><div><b>We've got your back</b><span>24/7 roadside help, just a message away.</span></div></div>
+</div></section>
+
+<!-- BOOKING -->
+<section class="view" id="v-booking"><div class="wrap">
+<div class="steps"><span class="on">1 · Details</span><span>2 · Pay with ABA QR</span><span>3 · Confirmed</span></div>
+<div class="two">
+<div>
+<div class="card" style="margin-bottom:16px"><h3>Trip details</h3>
+<div class="row2"><div class="field"><div class="lbl">Pick-up date</div><input type="date" value="2026-12-14" id="d1"></div><div class="field"><div class="lbl">Return date</div><input type="date" value="2026-12-17" id="d2"></div></div>
+<div class="row2"><div class="field"><div class="lbl">Pick-up location</div><select><option>Shop – Phnom Penh</option><option>Hotel delivery (+$3)</option><option>Airport (+$5)</option></select></div><div class="field"><div class="lbl">Time</div><select><option>09:00</option><option>12:00</option><option>15:00</option></select></div></div></div>
+<div class="card"><h3>Rider information</h3>
+<div class="row2"><div class="field"><div class="lbl">Full name</div><input placeholder="Sok Dara"></div><div class="field"><div class="lbl">Phone / Telegram</div><input placeholder="+855 12 345 678"></div></div>
+<div class="row2"><div class="field"><div class="lbl">Passport / ID no.</div><input placeholder="N1234567"></div><div class="field"><div class="lbl">Driver licence</div><input type="file"></div></div></div>
+</div>
+<div class="card"><h3>Your bike</h3>
+    <div class="thumb" style="margin-bottom:12px"><img id="sbimg" src="assets/images/Honda PCX 160.jpg" alt=""></div><b id="sb">Honda PCX 160</b><div class="meta">160cc · Automatic · 2 helmets included</div>
+<div style="margin:16px 0"><div class="line"><span id="sl">$18 × 3 days</span><span id="ss">$54.00</span></div><div class="line"><span>Insurance (optional)</span><span>$6.00</span></div><div class="line"><span>Deposit (refundable)</span><span>$50.00</span></div><div class="line tot"><span>Total today</span><span id="st">$110.00</span></div></div>
+<div class="opt on"><span class="aba">ABA</span><div><b>ABA KHQR</b><div class="meta" style="margin:0">Scan with ABA Mobile or any KHQR app</div></div></div>
+<button class="btn dark full" onclick="location.hash='payment'">Continue to payment →</button></div>
+</div></div></section>
+
+<!-- PAYMENT -->
+<section class="view" id="v-payment"><div class="wrap" style="max-width:560px">
+<div class="steps"><span>1 · Details</span><span class="on">2 · Pay with ABA QR</span><span>3 · Confirmed</span></div>
+<div class="card qrbox" id="payBox"><h3>Scan to pay</h3>
+<div class="qrcard"><div class="hd">ABA KHQR</div><div style="font-size:12px;color:#555">MOTORBIKE RENTAL</div><div style="font-size:26px;font-weight:800;margin:4px 0">$110.00</div><div id="qr"></div><div style="font-size:10px;color:#777">Sample QR – not scannable</div></div>
+<div class="timer">Expires in <b id="cd">09:59</b> · Order #RM-20481</div>
+<p class="meta">Open ABA Mobile → Scan → confirm amount. Your booking confirms automatically.</p>
+<button class="btn lime full" onclick="paid()">Simulate: payment received ✓</button>
+<p style="margin-top:12px"><a href="#booking" style="color:var(--mut);font-size:12px">← Back to details</a></p></div>
+<div class="card ok" id="okBox" style="display:none"><div class="c">✓</div><h3>Booking confirmed</h3><p class="meta">Receipt sent to your Telegram/phone. Show this code at pick-up.</p><b style="font-size:20px;letter-spacing:2px">RM-20481</b><br><br><button class="btn dark" onclick="location.hash='history'">View my rentals</button></div>
+</div></section>
+
+<!-- HISTORY -->
+<section class="view" id="v-history"><div class="wrap" style="max-width:760px">
+<h2 style="margin-top:0">My rentals</h2><p class="sub">Upcoming, active and past bookings</p>
+<div class="chips"><span class="chip on">All</span><span class="chip">Upcoming</span><span class="chip">Completed</span></div>
+<div id="hist"></div>
+</div></section>
+
+<footer><div class="wrap"><span><b class="logo" style="font-size:16px">Motorbike Rental</b> &nbsp;A little freedom. A lot of road.</span><span>Safety & support · Terms · © 2026</span></div></footer>
+
+<svg width="0" height="0" style="position:absolute"><defs><g id="bike"><circle cx="70" cy="110" r="26" fill="none" stroke="#222" stroke-width="8"/><circle cx="200" cy="110" r="26" fill="none" stroke="#222" stroke-width="8"/><path d="M70 110 L95 70 H165 L200 110 M165 70 L150 40 H175 M95 70 L110 100 H170" fill="none" stroke="#3b4a40" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="100" y="52" width="55" height="14" rx="7" fill="#8a5a3a"/></g></defs></svg>
+
+<script src="js/data.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
